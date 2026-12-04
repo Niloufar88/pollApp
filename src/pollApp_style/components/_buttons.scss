@@ -1,0 +1,32 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.primary-btn.plus {
+  @include button-style($primary_purple, $primary_btn_secondary_orange);
+  @include main-text-style(18px, 700, 100%, 0, 'Nokora');
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s ease-in-out;
+
+  &::after {
+    content: url('/svg/add_circle.svg');
+    display: inline-block;
+    max-width: 0;
+    opacity: 0;
+    margin-left: 0;
+    overflow: hidden;
+    transition: all 0.3s ease-in-out;
+  }
+
+  &:hover {
+    @include button-hover($primary_orange_V1);
+
+    &::after {
+      max-width: 26px;
+      opacity: 1;
+      margin-left: 12px;
+    }
+  }
+}

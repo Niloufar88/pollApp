@@ -1,0 +1,26 @@
+@use '../../../pollApp_style/abstracts/variables' as *;
+@use '../../../pollApp_style/abstracts/mixins' as *;
+@use '../../../pollApp_style/base/typography' as *;
+
+.hero {
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 48px;
+}
+
+.hero-main-text {
+  @include text($primary_orange_V1, 90px, 400, 90px, 0, 'Nerko One');
+}
+
+.hero-second-title {
+  @include text($primary_text_color, 24px, 600, 100%, 0, 'Mulish');
+}

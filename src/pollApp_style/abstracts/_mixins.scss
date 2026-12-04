@@ -1,0 +1,29 @@
+@use 'variables' as *;
+
+@mixin text($color, $size, $weight, $line-height, $letter-spacing, $family) {
+  color: $color;
+  @include main-text-style($size, $weight, $line-height, $letter-spacing, $family);
+}
+
+@mixin main-text-style($size, $weight, $line-height, $letter-spacing, $family: cursive) {
+  font-family: $family;
+  font-size: $size;
+  font-weight: $weight;
+  line-height: $line-height;
+  letter-spacing: $letter-spacing;
+}
+
+@mixin button-style($text-color, $btn-color) {
+  color: $text-color;
+  background-color: $btn-color;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+@mixin button-hover($hover-color) {
+  &:hover {
+    background-color: $hover-color;
+  }
+}
