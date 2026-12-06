@@ -1,0 +1,14 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.status.draft {
+  @include status-flag($primary_btn_secondary_orange);
+}
+
+.status.day {
+  @include status-flag($primary_btn_secondary_orange);
+}
+
+.status.published {
+  @include status-flag($primary_orange_V1);
+}

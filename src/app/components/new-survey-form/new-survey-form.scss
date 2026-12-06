@@ -1,0 +1,151 @@
+@use '../../../pollApp_style/abstracts/variables' as *;
+@use '../../../pollApp_style/abstracts/mixins' as *;
+@use '../../../pollApp_style/base/typography' as *;
+@use '../../../pollApp_style/components/titles' as *;
+@use '../../../pollApp_style/components/buttons' as *;
+@use '../../../pollApp_style/components/input' as *;
+
+form {
+  margin-top: 40px;
+  background-color: $form-bg-color;
+  padding: 40px 32px;
+  @include border-radius(80px);
+}
+
+.survey-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 64px;
+}
+
+.surveyInput {
+  flex: 1;
+
+  & input {
+    min-width: 420px;
+    margin-bottom: 8px;
+  }
+}
+
+.survey-container label {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.input-wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+
+  .icon.delete {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 25px;
+    height: 25px;
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+  }
+}
+
+.surveyDescription {
+  flex: 1;
+}
+
+.textarea-wrapper {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  & textarea {
+    min-height: 130px;
+    min-width: 420px;
+    @include border-radius(20px);
+    padding: 7px 14px;
+
+    &:focus {
+      background-color: $input-focus-bg-color;
+    }
+  }
+
+  .icon.delete {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 25px;
+    height: 25px;
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+  }
+}
+
+// #category {
+//   display: inline-flex;
+// }
+
+.second-wrapper {
+  display: flex;
+  justify-content: flex-start;
+  align-items: end;
+  gap: 16px;
+
+  & .left-container {
+    & input {
+      min-width: 200px;
+    }
+  }
+
+  & .category-dropdown {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 8px 16px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    border-radius: 5px;
+    height: 50%;
+
+    &:hover {
+      .dropdown-wrapper {
+        background-color: $tertiary_btn_color_hover;
+      }
+    }
+
+    .dropdown-wrapper {
+      padding: 8px 16px;
+      border-radius: 5px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    & #category {
+      margin-bottom: 0;
+      cursor: pointer;
+    }
+
+    select {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+  }
+}
+
+.surveySpanTitle {
+  font-weight: 400;
+}
+
+.cat-text {
+  margin-left: 16px;
+  @include text($primary_orange_V1, 14px, 400, 100%, 0, 'Mulish');
+}

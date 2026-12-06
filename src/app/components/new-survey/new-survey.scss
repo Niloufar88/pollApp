@@ -1,0 +1,21 @@
+@use '../../../pollApp_style/abstracts/variables' as *;
+@use '../../../pollApp_style/abstracts/mixins' as *;
+@use '../../../pollApp_style/base/typography' as *;
+@use '../../../pollApp_style/components/titles' as *;
+@use '../../../pollApp_style/components/buttons' as *;
+
+body {
+  width: 100%;
+  height: 100%;
+  background-color: white;
+  padding: 40px 120px 80px;
+}
+
+.container {
+  background-color: $primary_purple;
+  padding: 60px 54px 80px;
+  border: none;
+  border-top-right-radius: 100px;
+  border-bottom: 5px;
+  border-top-left-radius: 5px;
+}

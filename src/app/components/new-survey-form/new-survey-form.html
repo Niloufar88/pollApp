@@ -1,0 +1,84 @@
+<form>
+  <div class="survey-container">
+    <div class="surveyInput">
+      <label for="" class="surveyMainText">Survey name</label>
+      <div class="input-wrapper">
+        <input type="text" class="input-field" />
+        <div class="icon delete">
+          <img src="/svg/delete-icon-default.svg" alt="" />
+        </div>
+      </div>
+
+      <div class="second-wrapper">
+        <div class="left-container">
+          <label for="" class="surveyMainText"
+            >Set end date <span class="surveySpanTitle">(optional)</span></label
+          >
+          <div class="input-wrapper">
+            <input type="text" class="input-field" />
+            <div class="icon delete">
+              <img src="/svg/delete-icon-default.svg" alt="" />
+            </div>
+          </div>
+        </div>
+
+        <div class="category-dropdown">
+          <div class="dropdown-wrapper">
+            <label for="categories" id="category" class="surveyMainText">Choose category</label>
+
+            <div class="arrow"><img src="/svg/arrow_drop_down.svg" alt="" /></div>
+          </div>
+
+          <select id="categories" (change)="selectedCategoryText($event)">
+            <option value="all surveys">All Surveys</option>
+            <option value="team activities">Team Activities</option>
+            <option value="health & wellness">Health & Wellness</option>
+            <option value="gaming & entertainment">Gaming & Entertainment</option>
+            <option value="education & learning">Education & Learning</option>
+            <option value="lifestyle & preferences">Lifestyle & Preferences</option>
+            <option value="technology & innovation">Technology & Innovation</option>
+          </select>
+
+          @switch (selectedCategory) {
+            @case ('all surveys') {
+              <h3 class="cat-text">All Surveys</h3>
+            }
+            @case ('team activities') {
+              <h3 class="cat-text">Team Activities</h3>
+            }
+            @case ('health & wellness') {
+              <h3 class="cat-text">Health & Wellness</h3>
+            }
+            @case ('gaming & entertainment') {
+              <h3 class="cat-text">Gaming & Entertainment</h3>
+            }
+            @case ('education & learning') {
+              <h3 class="cat-text">Education & Learning</h3>
+            }
+            @case ('lifestyle & preferences') {
+              <h3 class="cat-text">Lifestyle & Preferences</h3>
+            }
+            @case ('technology & innovation') {
+              <h3 class="cat-text">Technology & Innovation</h3>
+            }
+            @default {
+              <h3 class="cat-text"></h3>
+            }
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="surveyDescription">
+      <label for="" class="surveyMainText"
+        >Describing text <span class="surveySpanTitle">(optional)</span></label
+      >
+      <div class="textarea-wrapper">
+        <textarea name="" id=""></textarea>
+        <div class="icon delete">
+          <img src="/svg/delete-icon-default.svg" alt="" />
+        </div>
+      </div>
+    </div>
+  </div>
+</form>

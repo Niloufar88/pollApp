@@ -2,7 +2,7 @@
 @use '../abstracts/mixins' as *;
 
 .primary-btn.plus {
-  @include button-style($primary_purple, $primary_btn_secondary_orange);
+  @include button-style($primary_purple, $primary_btn_secondary_orange, 12px 16px);
   @include main-text-style(18px, 700, 100%, 0, 'Nokora');
 
   display: inline-flex;
@@ -28,5 +28,35 @@
       opacity: 1;
       margin-left: 12px;
     }
+  }
+}
+
+.brown-btn.cancel {
+  @include button-style($secondary-btn-text-color, $secondary_btn_default, 8px 12px);
+  @include main-text-style(16px, 700, 100%, 0, 'Nokora');
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s ease-in-out;
+
+  &::after {
+    content: url('/svg/close.svg');
+    display: inline-block;
+    max-width: 26px;
+    opacity: 1;
+    margin-left: 12px;
+    overflow: hidden;
+    transition: all 0.3s ease-in-out;
+  }
+
+  &:hover {
+    @include button-hover($secondary_btn_hover);
+
+    // &::after {
+    //   max-width: 26px;
+    //   opacity: 1;
+    //   margin-left: 12px;
+    // }
   }
 }

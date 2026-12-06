@@ -1,0 +1,10 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.input-field {
+  @include input-field;
+
+  &:focus {
+    background-color: $input-focus-bg-color;
+  }
+}

@@ -13,10 +13,10 @@
   letter-spacing: $letter-spacing;
 }
 
-@mixin button-style($text-color, $btn-color) {
+@mixin button-style($text-color, $btn-color, $padding) {
   color: $text-color;
   background-color: $btn-color;
-  padding: 12px 16px;
+  padding: $padding;
   border: none;
   border-radius: 10px;
   cursor: pointer;
@@ -26,4 +26,27 @@
   &:hover {
     background-color: $hover-color;
   }
+}
+
+@mixin status-flag($BGcolor) {
+  display: inline-block;
+  background-color: $BGcolor;
+  color: $primary_btn_text_color;
+  padding: 3px 12px 3px 8px;
+  border: none;
+  border-top-right-radius: 14px;
+}
+
+@mixin input-field {
+  @include border-radius(20px);
+  padding: 7px 14px;
+  height: 40px;
+}
+
+@mixin border-radius($radius) {
+  border: none;
+  border-top-right-radius: $radius;
+  border-bottom-left-radius: 5px;
+  border-bottom-right-radius: 5px;
+  border-top-left-radius: 5px;
 }
