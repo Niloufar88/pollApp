@@ -1,8 +1,5 @@
-@use '../../../pollApp_style/abstracts/variables' as *;
-@use '../../../pollApp_style/abstracts/mixins' as *;
-@use '../../../pollApp_style/base/typography' as *;
-@use '../../../pollApp_style/components/titles' as *;
-@use '../../../pollApp_style/components/buttons' as *;
+@use '../../../pollApp_style/abstracts/index' as *;
+@use '../../../pollApp_style/components/index' as *;
 
 body {
   width: 100%;
