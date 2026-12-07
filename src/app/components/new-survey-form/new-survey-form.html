@@ -1,9 +1,9 @@
-<form>
-  <div class="survey-container">
+<form [formGroup]="surveyFormGroup" (ngSubmit)="onSubmit()">
+  <div class="survey-header">
     <div class="surveyInput">
       <label for="" class="surveyMainText">Survey name</label>
       <div class="input-wrapper">
-        <input type="text" class="input-field" />
+        <input type="text" class="input-field" formControlName="surveyName" />
         <div class="icon delete">
           <img src="/svg/delete-icon-default.svg" alt="" />
         </div>
@@ -15,7 +15,7 @@
             >Set end date <span class="surveySpanTitle">(optional)</span></label
           >
           <div class="input-wrapper">
-            <input type="text" class="input-field" />
+            <input type="text" class="input-field" formControlName="serveyEndDate" />
             <div class="icon delete">
               <img src="/svg/delete-icon-default.svg" alt="" />
             </div>
@@ -74,11 +74,15 @@
         >Describing text <span class="surveySpanTitle">(optional)</span></label
       >
       <div class="textarea-wrapper">
-        <textarea name="" id=""></textarea>
+        <textarea name="" id="" formControlName="surveyDescription"></textarea>
         <div class="icon delete">
           <img src="/svg/delete-icon-default.svg" alt="" />
         </div>
       </div>
     </div>
+  </div>
+
+  <div class="survey-question">
+    <app-survey-questions></app-survey-questions>
   </div>
 </form>

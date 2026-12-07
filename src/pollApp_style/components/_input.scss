@@ -2,6 +2,7 @@
 
 .input-field {
   @include input-field;
+  min-width: 85%;
 
   &:focus {
     background-color: $input-focus-bg-color;

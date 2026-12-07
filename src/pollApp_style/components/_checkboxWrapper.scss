@@ -1,0 +1,55 @@
+@use '../abstracts/index' as *;
+
+.checkbox-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.checkbox-wrapper input[type='checkbox'] {
+  opacity: 0;
+  position: absolute;
+  cursor: pointer;
+  width: 0;
+  height: 0;
+
+  &:checked + label::before {
+    content: url('/svg/check.svg');
+
+    background-color: $checkbox-checked-bg;
+    border-color: $checkbox-checked-bg;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 0;
+  }
+}
+
+.checkbox-wrapper label {
+  position: relative;
+  padding-left: 30px;
+  cursor: pointer;
+  user-select: none;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 15px;
+    height: 15px;
+    border: 1.5px solid #fff;
+    border-radius: 3px;
+    background-color: transparent;
+    transition: all 0.2s ease;
+  }
+
+  &:hover {
+    &::before {
+      background-color: $checkbox-hover-bg;
+      border: 1.5px solid rgba(250, 245, 254, 1);
+    }
+  }
+}

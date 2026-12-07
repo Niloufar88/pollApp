@@ -1,0 +1,87 @@
+@use '../../../pollApp_style/abstracts/index' as *;
+@use '../../../pollApp_style/components/index' as *;
+
+.main-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: 64px;
+  row-gap: 48px;
+  min-height: 270px;
+  padding-right: 40px;
+}
+
+.questions-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 32px;
+}
+
+.questionInput {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 12px;
+}
+
+.question-wrapper {
+  display: inline-flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-width: 420px;
+}
+
+.answers {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.answer-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.answers-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+
+  gap: 8px;
+
+  & .answers-inputs-wrapper {
+    display: inline-flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+}
+
+.addAnswer-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  & .surveySpanTitle {
+    visibility: hidden;
+  }
+
+  & .add-answer-btn {
+    margin-left: 32px;
+  }
+}
+
+.brown-btn.addQuestion {
+  &::after {
+    content: '';
+    width: 24px;
+    height: 24px;
+    background-image: url('/svg/add-answer-circle.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    transition: all 0.3s ease-in-out;
+  }
+}

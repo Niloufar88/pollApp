@@ -4,11 +4,15 @@
 form {
   margin-top: 40px;
   background-color: $form-bg-color;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 40px;
   padding: 40px 32px;
   @include border-radius(80px);
 }
 
-.survey-container {
+.survey-header {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
@@ -20,30 +24,19 @@ form {
 
   & input {
     min-width: 420px;
-    margin-bottom: 8px;
+    margin-top: 4px;
   }
 }
 
 .survey-container label {
   display: block;
-  margin-bottom: 4px;
+  // margin-bottom: 4px;
 }
 
 .input-wrapper {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-
-  .icon.delete {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 25px;
-    height: 25px;
-    border: none;
-    background-color: transparent;
-    cursor: pointer;
-  }
 }
 
 .surveyDescription {
@@ -60,22 +53,23 @@ form {
     min-width: 420px;
     @include border-radius(20px);
     padding: 7px 14px;
+    margin-top: 4px;
 
     &:focus {
       background-color: $input-focus-bg-color;
     }
   }
 
-  .icon.delete {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 25px;
-    height: 25px;
-    border: none;
-    background-color: transparent;
-    cursor: pointer;
-  }
+  // .icon.delete {
+  //   display: flex;
+  //   align-items: center;
+  //   justify-content: center;
+  //   width: 25px;
+  //   height: 25px;
+  //   border: none;
+  //   background-color: transparent;
+  //   cursor: pointer;
+  // }
 }
 
 // #category {
@@ -89,6 +83,7 @@ form {
   gap: 16px;
 
   & .left-container {
+    flex: 1;
     & input {
       min-width: 200px;
     }
@@ -106,6 +101,7 @@ form {
     transition: background-color 0.2s ease;
     border-radius: 5px;
     height: 50%;
+    flex: 1;
 
     &:hover {
       .dropdown-wrapper {

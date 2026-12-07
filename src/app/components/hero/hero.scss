@@ -17,3 +17,9 @@
   align-items: flex-start;
   gap: 48px;
 }
+
+.primary-btn.plus {
+  &::after {
+    content: url('/svg/add_circle.svg');
+  }
+}

@@ -12,3 +12,9 @@ header {
   justify-content: space-between;
   align-items: center;
 }
+
+.brown-btn.cancel {
+  &::after {
+    content: url('/svg/close.svg');
+  }
+}

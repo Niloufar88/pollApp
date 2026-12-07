@@ -5,7 +5,7 @@ import { Homepage } from './components/homepage/homepage';
 export const routes: Routes = [
   { path: '', component: Homepage },
   {
-    path: 'new-survey',
+    path: 'create-new-survey',
     component: NewSurvey,
   },
 ];

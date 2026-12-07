@@ -13,12 +13,12 @@
   letter-spacing: $letter-spacing;
 }
 
-@mixin button-style($text-color, $btn-color, $padding) {
+@mixin button-style($text-color, $btn-color, $padding, $border: 10px) {
   color: $text-color;
   background-color: $btn-color;
   padding: $padding;
   border: none;
-  border-radius: 10px;
+  border-radius: $border;
   cursor: pointer;
 }
 

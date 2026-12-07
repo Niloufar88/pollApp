@@ -1,0 +1,16 @@
+.primary-btn.publish {
+  display: block;
+  margin-top: 40px;
+  margin-left: auto;
+  &::after {
+    content: '';
+    background-image: url('/svg/publish-check.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    transition: all 0.3s ease-in-out;
+
+    width: 18px;
+    height: 16px;
+  }
+}
