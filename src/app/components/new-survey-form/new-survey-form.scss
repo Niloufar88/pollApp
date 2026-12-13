@@ -1,6 +1,12 @@
 @use '../../../pollApp_style/abstracts/index' as *;
 @use '../../../pollApp_style/components/index' as *;
 
+.form-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
 form {
   margin-top: 40px;
   background-color: $form-bg-color;
@@ -23,8 +29,12 @@ form {
   flex: 1;
 
   & input {
-    min-width: 420px;
+    min-width: 95%;
     margin-top: 4px;
+  }
+
+  & label {
+    display: block;
   }
 }
 
@@ -34,12 +44,17 @@ form {
 }
 
 .input-wrapper {
-  display: inline-flex;
+  display: flex;
+  justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
+  width: 100%;
 }
 
 .surveyDescription {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
   flex: 1;
 }
 
@@ -50,7 +65,7 @@ form {
 
   & textarea {
     min-height: 130px;
-    min-width: 420px;
+    min-width: 95%;
     @include border-radius(20px);
     padding: 7px 14px;
     margin-top: 4px;
@@ -59,22 +74,7 @@ form {
       background-color: $input-focus-bg-color;
     }
   }
-
-  // .icon.delete {
-  //   display: flex;
-  //   align-items: center;
-  //   justify-content: center;
-  //   width: 25px;
-  //   height: 25px;
-  //   border: none;
-  //   background-color: transparent;
-  //   cursor: pointer;
-  // }
 }
-
-// #category {
-//   display: inline-flex;
-// }
 
 .second-wrapper {
   display: flex;
@@ -94,7 +94,7 @@ form {
     display: inline-flex;
     flex-direction: column;
     justify-content: flex-start;
-    align-items: flex-start;
+    // align-items: flex-start;
     gap: 8px;
     padding: 8px 16px;
     cursor: pointer;
@@ -140,4 +140,26 @@ form {
 .cat-text {
   margin-left: 16px;
   @include text($primary_orange_V1, 14px, 400, 100%, 0, 'Mulish');
+}
+
+.primary-btn.publish {
+  display: block;
+  margin-top: 48px;
+  margin-left: auto;
+  &::after {
+    content: '';
+    background-image: url('/svg/publish-check.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    transition: all 0.3s ease-in-out;
+
+    width: 18px;
+    height: 16px;
+  }
+}
+
+input.ng-invalid.ng-touched {
+  border: 2px solid red;
+  outline: none;
 }

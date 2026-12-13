@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { SurveyQuestions } from '../survey-questions/survey-questions';
-import { FormGroup, FormControl, ReactiveFormsModule } from '@angular/forms';
+import { FormGroup, FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 
 @Component({
   imports: [SurveyQuestions, ReactiveFormsModule],
@@ -10,13 +10,16 @@ import { FormGroup, FormControl, ReactiveFormsModule } from '@angular/forms';
 })
 export class NewSurveyForm {
   surveyFormGroup = new FormGroup({
-    surveyName: new FormControl(''),
+    surveyName: new FormControl('', { validators: [Validators.required] }),
     surveyDescription: new FormControl(''),
-    serveyEndDate: new FormControl(''),
+    surveyEndDate: new FormControl('', {
+      validators: [Validators.pattern(/^(\d{2})\.(\d{2})\.(\d{4})$/)],
+    }),
+    surveyCategory: new FormControl('', { validators: [Validators.required] }),
   });
 
   onSubmit() {
-    console.log(this.surveyFormGroup.get('surveyName')?.value);
+    console.log(this.surveyFormGroup.value);
   }
 
   selectedCategory: string = '';

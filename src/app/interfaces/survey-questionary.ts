@@ -1,5 +1,5 @@
 export interface SurveyQuestionary {
-  id: number;
+  id?: number | string;
   name: string;
   endDate?: string;
   category: string;
