@@ -12,14 +12,10 @@ import { FormBuilderService } from '../../services/form-builder';
 export class NewSurveyForm {
   formular = inject(FormBuilderService);
 
-  // surveyFormBuilder = this.formular.formBuilder.group({
-  //   surveyName: ['', [Validators.required]],
-  //   surveyDescription: [''],
-  //   surveyEndDate: ['', [Validators.pattern(/^(\d{2})\.(\d{2})\.(\d{4})$/)]],
-  //   surveyCategory: ['', [Validators.required]],
-  // });
-
   onSubmit() {
+    if (this.formular.surveyForm.invalid) {
+      return this.formular.surveyForm.markAllAsTouched();
+    }
     console.log(this.formular.surveyForm.value);
   }
 

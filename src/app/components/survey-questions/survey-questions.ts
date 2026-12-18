@@ -29,16 +29,12 @@ export class SurveyQuestions {
 
   deleteQuestion(qIndex: number) {
     if (this.questions.length > 1) return this.questions.removeAt(qIndex);
-    // if (this.questions.length === 1) this.resetQuestionInputs();
+    if (this.questions.length === 1) this.resetQuestionInputs(qIndex);
   }
 
-  // resetQuestionInputs() {
-  //   this.questions.setValue({
-  //     questionText: '',
-  //     allowMultipleAnswers: false,
-  //     answers: ['', ''],
-  //   });
-  // }
+  resetQuestionInputs(qIndex: number) {
+    return this.questions.setControl(qIndex, this.formService.createQuestionGroup());
+  }
 
   addAnswerInput(qIndex: number) {
     const answers = this.getAnswers(qIndex);
@@ -48,6 +44,6 @@ export class SurveyQuestions {
   deleteAnswer(qIndex: number, aIndex: number) {
     const answers = this.getAnswers(qIndex);
     if (answers.length > 2) answers.removeAt(aIndex);
-    // else if (answers.length === 2) answers.get('aIndex')?.setValue('');
+    else answers.at(aIndex).reset('');
   }
 }
