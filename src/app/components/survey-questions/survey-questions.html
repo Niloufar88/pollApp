@@ -1,49 +1,64 @@
-<div class="main-container">
-  <div class="questions-container">
-    <div class="question">
-      <div class="questionInput">
-        <div class="question-wrapper">
-          <label for="" class="surveyMainText">1. Question</label>
-          <div class="icon delete">
-            <img src="/svg/delete-icon-default.svg" alt="" />
+<div [formGroup]="formService.surveyForm">
+  <div class="main-container" formArrayName="questions">
+    @for (question of questions.controls; track question; let qIndex = $index) {
+      <div class="questions-container" [formGroupName]="qIndex">
+        <div class="question">
+          <div class="questionInput">
+            <div class="question-wrapper">
+              <label for="" class="surveyMainText">{{ $index + 1 }}. Question</label>
+              <div class="icon delete" (click)="deleteQuestion(qIndex)">
+                <img src="/svg/delete-icon-default.svg" alt="" />
+              </div>
+            </div>
+
+            <input type="text" class="input-field" formControlName="questionText" />
           </div>
         </div>
+        <div class="answers">
+          <div class="answer-wrapper">
+            <label for="" class="surveyMainText">Answers</label>
+            <div class="checkbox-wrapper">
+              <input
+                type="checkbox"
+                [id]="'checkbox-' + qIndex"
+                formControlName="allowMultipleAnswers"
+              />
+              <label [for]="'checkbox-' + qIndex" class="surveySpanTitle"
+                >Allow multiple answers.</label
+              >
+            </div>
+          </div>
 
-        <input type="text" class="input-field" />
-      </div>
-    </div>
-    <div class="answers">
-      <div class="answer-wrapper">
-        <label for="" class="surveyMainText">Answers</label>
-        <div class="checkbox-wrapper">
-          <input type="checkbox" id="checkbox" />
-          <label for="checkbox" class="surveySpanTitle">Allow multiple answers.</label>
-        </div>
-      </div>
+          <div class="answers-container" formArrayName="answers">
+            @for (answer of getAnswers(qIndex).controls; track answer; let aIndex = $index) {
+              <div class="answers-inputs-wrapper">
+                <label for="" class="surveyMainText"> {{ alphabets[aIndex] }}. </label>
+                <input type="text" class="input-field" [formControlName]="aIndex" />
+                <div class="icon delete" (click)="deleteAnswer(qIndex, aIndex)">
+                  <img src="/svg/delete-icon-default.svg" alt="" />
+                </div>
+              </div>
+            }
+          </div>
 
-      <div class="answers-container">
-        <div class="answers-inputs-wrapper">
-          <label for="" class="surveyMainText">A.</label>
-          <input type="text" class="input-field" />
-          <div class="icon delete">
-            <img src="/svg/delete-icon-default.svg" alt="" />
+          <div class="addAnswer-wrapper">
+            <button
+              type="button"
+              class="add-answer-btn"
+              (click)="addAnswerInput(qIndex)"
+              [disabled]="getAnswers(qIndex).length >= 6"
+            >
+              Add answer
+            </button>
+            @if (getAnswers(qIndex).length >= 3) {
+              <span class="surveySpanTitle">You can add up to 6 answer fields.</span>
+            }
           </div>
         </div>
-
-        <div class="answers-inputs-wrapper">
-          <label for="" class="surveyMainText">B.</label>
-          <input type="text" class="input-field" />
-          <div class="icon delete">
-            <img src="/svg/delete-icon-default.svg" alt="" />
-          </div>
-        </div>
       </div>
-
-      <div class="addAnswer-wrapper">
-        <button class="add-answer-btn">Add answer</button>
-        <span class="surveySpanTitle">You can add up to 6 answer fields.</span>
-      </div>
-    </div>
+    }
   </div>
 </div>
-<button class="brown-btn addQuestion">Add next question</button>
+<button type="button" class="brown-btn addQuestion" (click)="addNextQuestion()">
+  Add next question
+</button>

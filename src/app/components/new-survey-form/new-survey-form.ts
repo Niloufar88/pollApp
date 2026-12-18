@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { SurveyQuestions } from '../survey-questions/survey-questions';
-import { FormGroup, FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormBuilderService } from '../../services/form-builder';
 
 @Component({
   imports: [SurveyQuestions, ReactiveFormsModule],
@@ -9,17 +10,17 @@ import { FormGroup, FormControl, ReactiveFormsModule, Validators } from '@angula
   templateUrl: './new-survey-form.html',
 })
 export class NewSurveyForm {
-  surveyFormGroup = new FormGroup({
-    surveyName: new FormControl('', { validators: [Validators.required] }),
-    surveyDescription: new FormControl(''),
-    surveyEndDate: new FormControl('', {
-      validators: [Validators.pattern(/^(\d{2})\.(\d{2})\.(\d{4})$/)],
-    }),
-    surveyCategory: new FormControl('', { validators: [Validators.required] }),
-  });
+  formular = inject(FormBuilderService);
+
+  // surveyFormBuilder = this.formular.formBuilder.group({
+  //   surveyName: ['', [Validators.required]],
+  //   surveyDescription: [''],
+  //   surveyEndDate: ['', [Validators.pattern(/^(\d{2})\.(\d{2})\.(\d{4})$/)]],
+  //   surveyCategory: ['', [Validators.required]],
+  // });
 
   onSubmit() {
-    console.log(this.surveyFormGroup.value);
+    console.log(this.formular.surveyForm.value);
   }
 
   selectedCategory: string = '';

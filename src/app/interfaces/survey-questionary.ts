@@ -7,13 +7,14 @@ export interface SurveyQuestionary {
   questions: Question[];
 }
 
-interface Answer {
-  id: number;
-  text: string;
-}
+// export interface Answer {
+//   id: number;
+//   text: string;
+// }
 
-interface Question {
-  id: number;
+export interface Question {
+  // id: number;
+  allowMultipleAnswers: boolean;
   questionText: string;
-  answers: Answer[];
+  answers: string[];
 }

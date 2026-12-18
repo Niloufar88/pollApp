@@ -5,9 +5,9 @@
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   column-gap: 64px;
-  row-gap: 48px;
+  // row-gap: 48px;
   min-height: 270px;
-  padding-right: 40px;
+  // padding-right: 40px;
 }
 
 .questions-container {
@@ -65,9 +65,9 @@
   justify-content: space-between;
   align-items: center;
 
-  & .surveySpanTitle {
-    visibility: hidden;
-  }
+  // & .surveySpanTitle {
+  //   visibility: hidden;
+  // }
 
   & .add-answer-btn {
     margin-left: 32px;
@@ -85,4 +85,9 @@
     background-position: center;
     transition: all 0.3s ease-in-out;
   }
+}
+
+input.ng-invalid.ng-touched {
+  border: 2px solid red;
+  outline: none;
 }
