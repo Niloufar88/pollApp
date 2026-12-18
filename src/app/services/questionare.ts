@@ -6,14 +6,19 @@ import { SurveyQuestionary } from '../interfaces/survey-questionary';
 export class Questionare {
   router = inject(Router);
 
-  surveyForm = signal<SurveyQuestionary[]>([]);
+  surveys = signal<SurveyQuestionary[]>([]);
 
   surveyData = signal<SurveyQuestionary>({
     id: 0,
-    name: 'n/a',
-    endDate: 'n/a',
-    category: 'n/a',
-    description: 'n/a',
+    surveyName: 'n/a',
+    surveyEndDate: 'n/a',
+    surveyCategory: 'n/a',
+    surveyDescription: 'n/a',
     questions: [],
   });
+
+  addSurvey(survey: SurveyQuestionary) {
+    survey.id = Date.now();
+    this.surveys.update((list) => [...list, survey]);
+  }
 }

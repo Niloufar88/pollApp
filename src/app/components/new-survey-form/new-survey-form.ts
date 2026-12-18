@@ -1,7 +1,9 @@
 import { Component, inject } from '@angular/core';
 import { SurveyQuestions } from '../survey-questions/survey-questions';
-import { ReactiveFormsModule, Validators } from '@angular/forms';
+import { ReactiveFormsModule } from '@angular/forms';
 import { FormBuilderService } from '../../services/form-builder';
+import { Questionare } from '../../services/questionare';
+import { Question, SurveyQuestionary } from '../../interfaces/survey-questionary';
 
 @Component({
   imports: [SurveyQuestions, ReactiveFormsModule],
@@ -12,11 +14,33 @@ import { FormBuilderService } from '../../services/form-builder';
 export class NewSurveyForm {
   formular = inject(FormBuilderService);
 
+  questionare = inject(Questionare);
+
   onSubmit() {
-    if (this.formular.surveyForm.invalid) {
-      return this.formular.surveyForm.markAllAsTouched();
+    const form = this.formular.surveyForm;
+    if (form.invalid) return form.markAllAsTouched();
+
+    const formValue = form.getRawValue();
+
+    const questions: Question[] = [];
+    for (const q of formValue.questions) {
+      questions.push({
+        questionText: q['questionText'] || '',
+        allowMultipleAnswers: q['allowMultipleAnswers'] || false,
+        answers: q['answers'],
+      });
     }
-    console.log(this.formular.surveyForm.value);
+
+    const survey: SurveyQuestionary = {
+      surveyName: formValue.surveyName || '',
+      surveyEndDate: formValue.surveyEndDate || '',
+      surveyCategory: formValue.surveyCategory || '',
+      surveyDescription: formValue.surveyDescription || '',
+      questions: questions,
+    };
+
+    this.questionare.addSurvey(survey);
+    console.log(this.questionare.surveys());
   }
 
   selectedCategory: string = '';

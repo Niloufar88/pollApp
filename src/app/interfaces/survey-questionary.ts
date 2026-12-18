@@ -1,20 +1,14 @@
 export interface SurveyQuestionary {
   id?: number | string;
-  name: string;
-  endDate?: string;
-  category: string;
-  description?: string;
+  surveyName: string;
+  surveyEndDate?: string;
+  surveyCategory: string;
+  surveyDescription?: string;
   questions: Question[];
 }
 
-// export interface Answer {
-//   id: number;
-//   text: string;
-// }
-
 export interface Question {
-  // id: number;
-  allowMultipleAnswers: boolean;
   questionText: string;
+  allowMultipleAnswers: boolean;
   answers: string[];
 }
