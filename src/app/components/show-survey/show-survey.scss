@@ -34,7 +34,8 @@
 .questions__container {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
+  column-gap: 24px;
+  row-gap: 48px;
 }
 
 .questions {

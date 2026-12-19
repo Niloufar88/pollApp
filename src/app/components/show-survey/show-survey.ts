@@ -9,4 +9,11 @@ import { Questionare } from '../../services/questionare';
 })
 export class ShowSurvey {
   questionare = inject(Questionare);
+
+  alphabets = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+  get survey() {
+    const list = this.questionare.surveys();
+    return list[list.length - 1];
+  }
 }

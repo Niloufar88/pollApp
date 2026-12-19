@@ -4,16 +4,17 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { FormBuilderService } from '../../services/form-builder';
 import { Questionare } from '../../services/questionare';
 import { Question, SurveyQuestionary } from '../../interfaces/survey-questionary';
-import { RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 
 @Component({
-  imports: [SurveyQuestions, ReactiveFormsModule, RouterLink],
+  imports: [SurveyQuestions, ReactiveFormsModule],
   selector: 'app-new-survey-form',
   styleUrl: './new-survey-form.scss',
   templateUrl: './new-survey-form.html',
 })
 export class NewSurveyForm {
   formular = inject(FormBuilderService);
+  router = inject(Router);
 
   questionare = inject(Questionare);
 
@@ -28,6 +29,7 @@ export class NewSurveyForm {
     if (form.invalid) return form.markAllAsTouched();
 
     const formValue = form.getRawValue();
+    console.log(formValue);
 
     const questions: Question[] = [];
     for (const q of formValue.questions) {
@@ -50,5 +52,6 @@ export class NewSurveyForm {
     console.log(this.questionare.surveys());
     this.formular.resetForm();
     this.selectedCategory = '';
+    this.router.navigate(['/survey-view']);
   }
 }
