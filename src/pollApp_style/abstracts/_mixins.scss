@@ -29,7 +29,8 @@
 }
 
 @mixin status-flag($BGcolor) {
-  display: inline-block;
+  @include text($status-text-color, 16px, 600, 100%, 0, 'Mulish');
+  display: block;
   background-color: $BGcolor;
   color: $primary_btn_text_color;
   padding: 3px 12px 3px 8px;
@@ -49,4 +50,9 @@
   border-bottom-left-radius: 5px;
   border-bottom-right-radius: 5px;
   border-top-left-radius: 5px;
+}
+
+@mixin survey-Background($radius, $bg-color) {
+  @include border-radius($radius);
+  background-color: $bg-color;
 }

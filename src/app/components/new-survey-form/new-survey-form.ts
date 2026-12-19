@@ -4,9 +4,10 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { FormBuilderService } from '../../services/form-builder';
 import { Questionare } from '../../services/questionare';
 import { Question, SurveyQuestionary } from '../../interfaces/survey-questionary';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [SurveyQuestions, ReactiveFormsModule],
+  imports: [SurveyQuestions, ReactiveFormsModule, RouterLink],
   selector: 'app-new-survey-form',
   styleUrl: './new-survey-form.scss',
   templateUrl: './new-survey-form.html',
@@ -15,6 +16,12 @@ export class NewSurveyForm {
   formular = inject(FormBuilderService);
 
   questionare = inject(Questionare);
+
+  selectedCategory: string = '';
+
+  selectedCategoryText(event: any) {
+    this.selectedCategory = event.target.value;
+  }
 
   onSubmit() {
     const form = this.formular.surveyForm;
@@ -41,11 +48,7 @@ export class NewSurveyForm {
 
     this.questionare.addSurvey(survey);
     console.log(this.questionare.surveys());
-  }
-
-  selectedCategory: string = '';
-
-  selectedCategoryText(event: any) {
-    this.selectedCategory = event.target.value;
+    this.formular.resetForm();
+    this.selectedCategory = '';
   }
 }

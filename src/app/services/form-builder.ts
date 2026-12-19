@@ -1,5 +1,6 @@
+import { Question } from './../interfaces/survey-questionary';
 import { Service, inject } from '@angular/core';
-import { FormGroup, FormBuilder, FormControl, Validators, FormArray } from '@angular/forms';
+import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 
 @Service()
 export class FormBuilderService {
@@ -26,5 +27,17 @@ export class FormBuilderService {
 
   createAnswerControl() {
     return this.formBuilder.control('', [Validators.required]);
+  }
+
+  resetForm() {
+    this.surveyForm.reset({
+      surveyName: '',
+      surveyDescription: '',
+      surveyEndDate: '',
+      surveyCategory: '',
+    });
+
+    this.surveyForm.controls.questions.clear();
+    this.surveyForm.controls.questions.push(this.createQuestionGroup());
   }
 }

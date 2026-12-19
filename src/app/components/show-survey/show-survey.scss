@@ -1,0 +1,77 @@
+@use '../../../pollApp_style/abstracts/index' as *;
+@use '../../../pollApp_style/components/index' as *;
+
+.survey {
+  flex: 2;
+  @include survey-Background(160px, $show-survey-background);
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+
+  &__details {
+    width: 98%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+}
+
+.mainTitle {
+  margin-bottom: 16px;
+  color: $primary_orange_V2;
+}
+
+.status.published {
+  margin-bottom: 12px;
+}
+
+.surveyDescriptionText {
+  margin-bottom: 48px;
+}
+
+.questions__container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.questions {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 16px;
+
+  &__title--option {
+    margin-left: 24px;
+    margin-bottom: 24px;
+  }
+}
+
+.answers {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 12px;
+  margin-left: 12px;
+}
+
+.checkbox-wrapper.answer {
+  transition: all 200ms ease-in;
+  &:hover {
+    background-color: $answer-hover-background;
+  }
+
+  & label {
+    &::before {
+      border: 1.5px solid $primary_purple;
+    }
+
+    &:hover {
+      &::before {
+        border: 1.5px solid $primary_purple;
+      }
+    }
+  }
+}

@@ -16,3 +16,27 @@
 .surveySpanTitle {
   @include text($secondary-btn-text-color, 18px, 400, 100%, 0, 'Mulish');
 }
+
+.surveyDescriptionText {
+  @include text($primary_purple, 16px, 500, 100%, 0, 'Mulish');
+}
+
+.surveySpanDetails {
+  @include text($primary_purple, 14px, 500, 100%, 0, 'Mulish');
+}
+
+.questions__title {
+  @include text($primary_purple, 18px, 700, 100%, 0, 'Mulish');
+}
+
+.questions__title--option {
+  @include text($primary_purple, 14px, 400, 100%, 0, 'Mulish');
+}
+
+.answers--label {
+  @include text($primary_purple, 16px, 400, 100%, 0, 'Mulish');
+}
+
+.answers--alpha {
+  @include text($primary_purple, 16px, 700, 100%, 0, 'Mulish');
+}

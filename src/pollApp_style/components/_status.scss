@@ -11,4 +11,5 @@
 
 .status.published {
   @include status-flag($primary_orange_V1);
+  width: 94px;
 }
