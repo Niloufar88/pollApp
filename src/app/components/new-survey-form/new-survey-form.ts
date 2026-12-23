@@ -5,6 +5,7 @@ import { FormBuilderService } from '../../services/form-builder';
 import { Questionare } from '../../services/questionare';
 import { Question, SurveyQuestionary } from '../../interfaces/survey-questionary';
 import { Router } from '@angular/router';
+import { Supabase } from '../../supabase';
 
 @Component({
   imports: [SurveyQuestions, ReactiveFormsModule],
@@ -15,7 +16,7 @@ import { Router } from '@angular/router';
 export class NewSurveyForm {
   formular = inject(FormBuilderService);
   router = inject(Router);
-
+  supabaseService = inject(Supabase);
   questionare = inject(Questionare);
 
   selectedCategory: string = '';
@@ -54,4 +55,11 @@ export class NewSurveyForm {
     this.selectedCategory = '';
     this.router.navigate(['/survey-view']);
   }
+
+  // async ngOnInit() {
+  //   const { data: surveys, error } = await this.supabaseService.supabase
+  //     .from('surveys')
+  //     .select('*');
+  //   console.log(surveys, error);
+  // }
 }
