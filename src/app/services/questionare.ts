@@ -1,10 +1,12 @@
 import { Service, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { SurveyQuestionary } from '../interfaces/survey-questionary';
+import { Question, SurveyQuestionary } from '../interfaces/survey-questionary';
+import { Supabase } from '../supabase';
 
 @Service()
 export class Questionare {
   router = inject(Router);
+  supabaseService = inject(Supabase);
 
   surveys = signal<SurveyQuestionary[]>([]);
 
@@ -20,5 +22,81 @@ export class Questionare {
   addSurvey(survey: SurveyQuestionary) {
     survey.id = Date.now();
     this.surveys.update((list) => [...list, survey]);
+  }
+
+  convertDate(date: string | undefined) {
+    if (!date) return null;
+    const parts = date?.split('.');
+    const day = parts[0];
+    const month = parts[1];
+    const year = parts[2];
+
+    return year + '-' + month + '-' + day;
+  }
+
+  async saveSurvey(survey: SurveyQuestionary) {
+    const { data, error } = await this.supabaseService.supabase
+      .from('surveys')
+      .insert([
+        {
+          survey_name: survey.surveyName,
+          survey_description: survey.surveyDescription || null,
+          survey_end_date: this.convertDate(survey.surveyEndDate),
+          survey_category: survey.surveyCategory,
+        },
+      ])
+      .select()
+      .single();
+
+    if (error) {
+      console.log('error on save the survey', error);
+      return null;
+    }
+    return data;
+  }
+
+  async saveQuestions(surveyId: number, questions: Question[]) {
+    const rows = [];
+    for (let i = 0; i < questions.length; i++) {
+      rows.push({
+        survey_id: surveyId,
+        question_text: questions[i].questionText,
+        allow_multiple_answers: questions[i].allowMultipleAnswers,
+        position: i + 1,
+      });
+    }
+    const { data, error } = await this.supabaseService.supabase
+      .from('questions')
+      .insert(rows)
+      .select();
+
+    if (error) {
+      console.log('error on saving questions', error);
+      return null;
+    }
+    return data;
+  }
+
+  async saveAnswers(questionId: number, answers: string[]) {
+    const rows = [];
+
+    for (let i = 0; i < answers.length; i++) {
+      rows.push({
+        question_id: questionId,
+        answer_text: answers[i],
+        position: i + 1,
+      });
+    }
+
+    const { data, error } = await this.supabaseService.supabase
+      .from('answers')
+      .insert(rows)
+      .select();
+
+    if (error) {
+      console.log('error on saving answers', error);
+      return null;
+    }
+    return data;
   }
 }

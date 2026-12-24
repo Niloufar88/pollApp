@@ -50,16 +50,10 @@ export class NewSurveyForm {
     };
 
     this.questionare.addSurvey(survey);
+
     console.log(this.questionare.surveys());
     this.formular.resetForm();
     this.selectedCategory = '';
     this.router.navigate(['/survey-view']);
   }
-
-  // async ngOnInit() {
-  //   const { data: surveys, error } = await this.supabaseService.supabase
-  //     .from('surveys')
-  //     .select('*');
-  //   console.log(surveys, error);
-  // }
 }
