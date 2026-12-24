@@ -99,4 +99,22 @@ export class Questionare {
     }
     return data;
   }
+
+  async saveCompleteSurvey(survey: SurveyQuestionary) {
+    const savedSurvey = await this.saveSurvey(survey);
+    if (!savedSurvey) return false;
+
+    const savedQuestions = await this.saveQuestions(savedSurvey.id, survey.questions);
+    if (!savedQuestions) return false;
+
+    for (let i = 0; i < survey.questions.length; i++) {
+      const position = i + 1;
+      const savedQuestion = savedQuestions.find((q) => q.position === position);
+
+      const savedAnswers = await this.saveAnswers(savedQuestion.id, survey.questions[i].answers);
+      if (!savedAnswers) return false;
+    }
+
+    return true;
+  }
 }

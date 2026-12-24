@@ -25,12 +25,57 @@ export class NewSurveyForm {
     this.selectedCategory = event.target.value;
   }
 
-  onSubmit() {
+  getQuestionsFromForm(): Question[] {
+    const formValue = this.formular.surveyForm.getRawValue();
+    const questions: Question[] = [];
+
+    for (const q of formValue.questions) {
+      questions.push({
+        questionText: q['questionText'] || '',
+        allowMultipleAnswers: q['allowMultipleAnswers'] || false,
+        answers: q['answers'],
+      });
+    }
+
+    return questions;
+  }
+
+  createSurveyFromForm(): SurveyQuestionary {
+    const formValue = this.formular.surveyForm.getRawValue();
+    const questions = this.getQuestionsFromForm();
+
+    const survey: SurveyQuestionary = {
+      surveyName: formValue.surveyName || '',
+      surveyEndDate: formValue.surveyEndDate || '',
+      surveyCategory: formValue.surveyCategory || '',
+      surveyDescription: formValue.surveyDescription || '',
+      questions: questions,
+    };
+
+    return survey;
+  }
+
+  finishSubmit() {
+    const survey = this.createSurveyFromForm();
+    this.questionare.addSurvey(survey);
+    this.formular.resetForm();
+    this.selectedCategory = '';
+    this.router.navigate(['/survey-view']);
+  }
+
+  isFormValid(): boolean {
+    const form = this.formular.surveyForm;
+
+    if (form.invalid) form.markAllAsTouched();
+
+    return form.valid;
+  }
+
+  async onSubmit() {
     const form = this.formular.surveyForm;
     if (form.invalid) return form.markAllAsTouched();
 
     const formValue = form.getRawValue();
-    console.log(formValue);
 
     const questions: Question[] = [];
     for (const q of formValue.questions) {
@@ -49,9 +94,13 @@ export class NewSurveyForm {
       questions: questions,
     };
 
-    this.questionare.addSurvey(survey);
+    const saved = await this.questionare.saveCompleteSurvey(survey);
+    if (!saved) {
+      console.log('the Survey cannot be saved!');
+      return;
+    }
 
-    console.log(this.questionare.surveys());
+    this.questionare.addSurvey(survey);
     this.formular.resetForm();
     this.selectedCategory = '';
     this.router.navigate(['/survey-view']);
