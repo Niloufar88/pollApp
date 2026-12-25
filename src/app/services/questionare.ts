@@ -34,20 +34,21 @@ export class Questionare {
     return year + '-' + month + '-' + day;
   }
 
+  createSurveyRow(survey: SurveyQuestionary) {
+    return {
+      survey_name: survey.surveyName,
+      survey_description: survey.surveyDescription || null,
+      survey_end_date: this.convertDate(survey.surveyEndDate),
+      survey_category: survey.surveyCategory,
+    };
+  }
+
   async saveSurvey(survey: SurveyQuestionary) {
     const { data, error } = await this.supabaseService.supabase
       .from('surveys')
-      .insert([
-        {
-          survey_name: survey.surveyName,
-          survey_description: survey.surveyDescription || null,
-          survey_end_date: this.convertDate(survey.surveyEndDate),
-          survey_category: survey.surveyCategory,
-        },
-      ])
+      .insert(this.createSurveyRow(survey))
       .select()
       .single();
-
     if (error) {
       console.log('error on save the survey', error);
       return null;
@@ -55,7 +56,7 @@ export class Questionare {
     return data;
   }
 
-  async saveQuestions(surveyId: number, questions: Question[]) {
+  createQuestionRows(surveyId: number, questions: Question[]) {
     const rows = [];
     for (let i = 0; i < questions.length; i++) {
       rows.push({
@@ -65,11 +66,15 @@ export class Questionare {
         position: i + 1,
       });
     }
+    return rows;
+  }
+
+  async saveQuestions(surveyId: number, questions: Question[]) {
+    const rows = this.createQuestionRows(surveyId, questions);
     const { data, error } = await this.supabaseService.supabase
       .from('questions')
       .insert(rows)
       .select();
-
     if (error) {
       console.log('error on saving questions', error);
       return null;
@@ -77,9 +82,8 @@ export class Questionare {
     return data;
   }
 
-  async saveAnswers(questionId: number, answers: string[]) {
+  createAnswerRows(questionId: number, answers: string[]) {
     const rows = [];
-
     for (let i = 0; i < answers.length; i++) {
       rows.push({
         question_id: questionId,
@@ -87,12 +91,15 @@ export class Questionare {
         position: i + 1,
       });
     }
+    return rows;
+  }
 
+  async saveAnswers(questionId: number, answers: string[]) {
+    const rows = this.createAnswerRows(questionId, answers);
     const { data, error } = await this.supabaseService.supabase
       .from('answers')
       .insert(rows)
       .select();
-
     if (error) {
       console.log('error on saving answers', error);
       return null;
@@ -100,21 +107,20 @@ export class Questionare {
     return data;
   }
 
+  async saveAnswersForAllQuestions(savedQuestions: any[], questions: Question[]) {
+    for (let i = 0; i < questions.length; i++) {
+      const savedQuestion = savedQuestions.find((q) => q.position === i + 1);
+      const savedAnswers = await this.saveAnswers(savedQuestion.id, questions[i].answers);
+      if (!savedAnswers) return false;
+    }
+    return true;
+  }
+
   async saveCompleteSurvey(survey: SurveyQuestionary) {
     const savedSurvey = await this.saveSurvey(survey);
     if (!savedSurvey) return false;
-
     const savedQuestions = await this.saveQuestions(savedSurvey.id, survey.questions);
     if (!savedQuestions) return false;
-
-    for (let i = 0; i < survey.questions.length; i++) {
-      const position = i + 1;
-      const savedQuestion = savedQuestions.find((q) => q.position === position);
-
-      const savedAnswers = await this.saveAnswers(savedQuestion.id, survey.questions[i].answers);
-      if (!savedAnswers) return false;
-    }
-
-    return true;
+    return await this.saveAnswersForAllQuestions(savedQuestions, survey.questions);
   }
 }
