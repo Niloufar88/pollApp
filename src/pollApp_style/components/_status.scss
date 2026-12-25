@@ -7,6 +7,9 @@
 
 .status.day {
   @include status-flag($primary_btn_secondary_orange);
+  display: block;
+  font-size: 14px;
+  max-width: 110px;
 }
 
 .status.published {

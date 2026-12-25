@@ -25,6 +25,18 @@
   @include text($primary_purple, 14px, 500, 100%, 0, 'Mulish');
 }
 
+.surveyCategory {
+  @include text($primary_purple, 14px, 600, 100%, 0, 'Mulish');
+}
+
+.surveyDisplayTitle {
+  @include text($primary_purple, 26px, 700, 100%, 0, 'Mulish');
+}
+
+.surveyEndingSoonTitle {
+  @include text($primary_text_color, 32px, 500, 100%, 0, 'Mulish');
+}
+
 .questions__title {
   @include text($primary_purple, 18px, 700, 100%, 0, 'Mulish');
 }

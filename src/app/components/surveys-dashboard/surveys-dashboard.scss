@@ -1,0 +1,12 @@
+@use '../../../pollApp_style/abstracts/index' as *;
+@use '../../../pollApp_style/base/index' as *;
+@use '../../../pollApp_style/components/index' as *;
+
+.container {
+  padding: 120px 120px 240px 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 48px;
+}
