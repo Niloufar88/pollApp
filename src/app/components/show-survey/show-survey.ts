@@ -16,4 +16,9 @@ export class ShowSurvey {
     const list = this.questionare.surveys();
     return list[list.length - 1];
   }
+
+  async ngOnInit() {
+    const surveyRow = await this.questionare.loadLatestSurveyRow();
+    console.log(await this.questionare.loadQuestionRows(surveyRow.id));
+  }
 }

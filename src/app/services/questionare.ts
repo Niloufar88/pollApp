@@ -123,4 +123,47 @@ export class Questionare {
     if (!savedQuestions) return false;
     return await this.saveAnswersForAllQuestions(savedQuestions, survey.questions);
   }
+
+  async loadLatestSurveyRow() {
+    const { data, error } = await this.supabaseService.supabase
+      .from('surveys')
+      .select('*')
+      .order('created_at', { ascending: false })
+      .limit(1)
+      .single();
+
+    if (error) {
+      console.log('error on loading survey', error);
+      return null;
+    }
+    return data;
+  }
+
+  async loadQuestionRows(surveyId: number) {
+    const { data, error } = await this.supabaseService.supabase
+      .from('questions')
+      .select('*')
+      .eq('survey_id', surveyId)
+      .order('position', { ascending: true });
+
+    if (error) {
+      console.log('error on loading questions', error);
+      return null;
+    }
+    return data;
+  }
+
+  async loadAnswerRows(questionId: number) {
+    const { data, error } = await this.supabaseService.supabase
+      .from('answers')
+      .select('*')
+      .eq('question_id', questionId)
+      .order('position', { ascending: true });
+
+    if (error) {
+      console.log('error on loading answers', error);
+      return null;
+    }
+    return data;
+  }
 }
