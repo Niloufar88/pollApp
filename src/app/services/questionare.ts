@@ -166,4 +166,34 @@ export class Questionare {
     }
     return data;
   }
+
+  createQuestionFromRows(questionRow: any, answerRows: any[]): Question {
+    const answers: string[] = [];
+
+    for (const answerRow of answerRows) {
+      answers.push(answerRow.answer_text);
+    }
+
+    return {
+      questionText: questionRow.question_text,
+      allowMultipleAnswers: questionRow.allow_multiple_answers,
+      answers: answers,
+    };
+  }
+
+  async loadQuestions(surveyId: number) {
+    const questionRows = await this.loadQuestionRows(surveyId);
+    if (!questionRows) return null;
+
+    const questions: Question[] = [];
+    for (const questionRow of questionRows) {
+      const answerRows = await this.loadAnswerRows(questionRow.id);
+      if (!answerRows) return null;
+
+      const question = this.createQuestionFromRows(questionRow, answerRows);
+      questions.push(question);
+    }
+
+    return questions;
+  }
 }
