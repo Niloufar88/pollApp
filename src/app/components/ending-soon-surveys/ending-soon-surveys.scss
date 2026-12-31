@@ -16,7 +16,7 @@
 .display-surveys {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: stretch;
   gap: 32px;
 }
 
@@ -25,13 +25,15 @@
   @include border-radius(80px);
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   padding: 40px;
   background-color: $backgroudn-color-survey-tag;
+  cursor: pointer;
 }
 
-.surveyCategory {
-  margin-bottom: 8px;
-}
+// .surveyCategory {
+//   margin-bottom: 8px;
+// }
 
 .surveyDisplayTitle {
   margin-bottom: 64px;

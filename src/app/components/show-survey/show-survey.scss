@@ -28,13 +28,19 @@
 }
 
 .surveyDescriptionText {
+  visibility: hidden;
+  margin-bottom: 48px;
+}
+
+.surveyDescriptionText.visible {
+  visibility: visible;
   margin-bottom: 48px;
 }
 
 .questions__container {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  column-gap: 24px;
+  column-gap: 40px;
   row-gap: 48px;
 }
 

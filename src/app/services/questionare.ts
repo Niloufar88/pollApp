@@ -196,4 +196,74 @@ export class Questionare {
 
     return questions;
   }
+
+  getToday(): string {
+    const now = new Date();
+    const year = String(now.getFullYear());
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const day = String(now.getDate()).padStart(2, '0');
+    return year + '-' + month + '-' + day;
+  }
+
+  async loadEndingSoonRows() {
+    const today = this.getToday();
+    const { data, error } = await this.supabaseService.supabase
+      .from('surveys')
+      .select('*')
+      .gte('survey_end_date', today)
+      .order('survey_end_date', { ascending: true })
+      .limit(3);
+
+    if (error) {
+      console.log('error on loading ending soon surveys', error);
+      return;
+    }
+    return data;
+  }
+
+  getDaysLeft(endDate: string): number {
+    const today = new Date(this.getToday());
+    const end = new Date(endDate);
+    const miliSecondsLeft = end.getTime() - today.getTime();
+    const miliSecondsPerDay = 24 * 60 * 60 * 1000;
+
+    return Math.round(miliSecondsLeft / miliSecondsPerDay);
+  }
+
+  getEndText(daysLeft: number): string | null {
+    if (daysLeft < 0) return null;
+    if (daysLeft === 0) return `Ends today`;
+    else if (daysLeft === 1) return `Ends in ${daysLeft} Day`;
+    else return `Ends in ${daysLeft} Days`;
+  }
+
+  formatDate(date: string | null): string {
+    if (!date) return '';
+
+    const parts = date.split('-');
+    const year = parts[0];
+    const month = parts[1];
+    const day = parts[2];
+
+    return `${day}.${month}.${year}`;
+  }
+
+  createSurveyFromRow(surveyRow: any, questions: Question[]): SurveyQuestionary {
+    return {
+      id: surveyRow.id,
+      surveyName: surveyRow.survey_name,
+      surveyEndDate: this.formatDate(surveyRow.survey_end_date),
+      surveyCategory: surveyRow.survey_category,
+      surveyDescription: surveyRow.survey_description || '',
+      questions: questions,
+    };
+  }
+
+  async loadLatestSurvey() {
+    const surveyRow = await this.loadLatestSurveyRow();
+    if (!surveyRow) return null;
+    const questions = await this.loadQuestions(surveyRow.id);
+    if (!questions) return null;
+    return this.createSurveyFromRow(surveyRow, questions);
+  }
 }

@@ -1,5 +1,6 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal, OnInit } from '@angular/core';
 import { Questionare } from '../../services/questionare';
+import { SurveyQuestionary } from '../../interfaces/survey-questionary';
 
 @Component({
   imports: [],
@@ -7,10 +8,11 @@ import { Questionare } from '../../services/questionare';
   styleUrl: './show-survey.scss',
   templateUrl: './show-survey.html',
 })
-export class ShowSurvey {
+export class ShowSurvey implements OnInit {
   questionare = inject(Questionare);
-
   alphabets = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+  loadedSurvey = signal<SurveyQuestionary | null>(null);
 
   get survey() {
     const list = this.questionare.surveys();
@@ -18,9 +20,7 @@ export class ShowSurvey {
   }
 
   async ngOnInit() {
-    const surveyRow = await this.questionare.loadLatestSurveyRow();
-    const questionRows = await this.questionare.loadQuestionRows(surveyRow!.id);
-    const answerRows = await this.questionare.loadAnswerRows(questionRows![1].id);
-    console.log(this.questionare.createQuestionFromRows(questionRows![1], answerRows!));
+    const survey = await this.questionare.loadLatestSurvey();
+    this.loadedSurvey.set(survey);
   }
 }

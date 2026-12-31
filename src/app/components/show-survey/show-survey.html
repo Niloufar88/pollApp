@@ -1,4 +1,4 @@
-@if (survey) {
+@if (loadedSurvey(); as survey) {
   <div class="survey">
     <span class="status published">Published</span>
     <div class="survey__details">
@@ -9,11 +9,9 @@
       <span class="surveySpanDetails">Category: {{ survey.surveyCategory }}</span>
     </div>
     <h1 class="mainTitle">{{ survey.surveyName }}</h1>
-    @if (survey.surveyDescription) {
-      <p class="surveyDescriptionText">
-        {{ survey.surveyDescription }}
-      </p>
-    }
+    <p class="surveyDescriptionText" [class.visible]="survey.surveyDescription !== ''">
+      {{ survey.surveyDescription }}
+    </p>
 
     <div class="questions__container">
       @for (question of survey.questions; track $index; let qIndex = $index) {
