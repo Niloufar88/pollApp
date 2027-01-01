@@ -20,16 +20,16 @@
   gap: 32px;
 }
 
-.survey-tag {
-  flex: 1;
-  @include border-radius(80px);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 40px;
-  background-color: $backgroudn-color-survey-tag;
-  cursor: pointer;
-}
+// .survey-tag {
+//   flex: 1;
+//   @include border-radius(80px);
+//   display: flex;
+//   flex-direction: column;
+//   justify-content: space-between;
+//   padding: 40px;
+//   background-color: $backgroudn-color-survey-tag;
+//   cursor: pointer;
+// }
 
 // .surveyCategory {
 //   margin-bottom: 8px;

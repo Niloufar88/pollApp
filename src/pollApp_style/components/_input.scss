@@ -8,3 +8,34 @@
     background-color: $input-focus-bg-color;
   }
 }
+
+.survey-tag {
+  flex: 1;
+  @include border-radius(80px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 40px;
+  background-color: $backgroudn-color-survey-tag;
+  cursor: pointer;
+}
+
+.survey-tag.filter {
+  flex: 1;
+  @include border-radius(50px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 16px;
+  padding: 12px 20px;
+  background-color: $background-color-filter-tag;
+  cursor: pointer;
+
+  & p {
+    margin-bottom: 12px;
+  }
+
+  & .status {
+    margin-left: auto;
+  }
+}

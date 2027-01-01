@@ -1,44 +1,26 @@
 import { Service, inject, signal } from '@angular/core';
-import { Router } from '@angular/router';
+
 import { Question, SurveyQuestionary } from '../interfaces/survey-questionary';
 import { Supabase } from '../supabase';
+import { SurveyDates } from './survey-dates';
 
 @Service()
 export class Questionare {
-  router = inject(Router);
   supabaseService = inject(Supabase);
+  surveyDatesService = inject(SurveyDates);
 
   surveys = signal<SurveyQuestionary[]>([]);
-
-  surveyData = signal<SurveyQuestionary>({
-    id: 0,
-    surveyName: 'n/a',
-    surveyEndDate: 'n/a',
-    surveyCategory: 'n/a',
-    surveyDescription: 'n/a',
-    questions: [],
-  });
 
   addSurvey(survey: SurveyQuestionary) {
     survey.id = Date.now();
     this.surveys.update((list) => [...list, survey]);
   }
 
-  convertDate(date: string | undefined) {
-    if (!date) return null;
-    const parts = date?.split('.');
-    const day = parts[0];
-    const month = parts[1];
-    const year = parts[2];
-
-    return year + '-' + month + '-' + day;
-  }
-
   createSurveyRow(survey: SurveyQuestionary) {
     return {
       survey_name: survey.surveyName,
       survey_description: survey.surveyDescription || null,
-      survey_end_date: this.convertDate(survey.surveyEndDate),
+      survey_end_date: this.surveyDatesService.convertDate(survey.surveyEndDate),
       survey_category: survey.surveyCategory,
     };
   }
@@ -197,16 +179,8 @@ export class Questionare {
     return questions;
   }
 
-  getToday(): string {
-    const now = new Date();
-    const year = String(now.getFullYear());
-    const month = String(now.getMonth() + 1).padStart(2, '0');
-    const day = String(now.getDate()).padStart(2, '0');
-    return year + '-' + month + '-' + day;
-  }
-
   async loadEndingSoonRows() {
-    const today = this.getToday();
+    const today = this.surveyDatesService.getToday();
     const { data, error } = await this.supabaseService.supabase
       .from('surveys')
       .select('*')
@@ -216,43 +190,16 @@ export class Questionare {
 
     if (error) {
       console.log('error on loading ending soon surveys', error);
-      return;
+      return null;
     }
     return data;
-  }
-
-  getDaysLeft(endDate: string): number {
-    const today = new Date(this.getToday());
-    const end = new Date(endDate);
-    const miliSecondsLeft = end.getTime() - today.getTime();
-    const miliSecondsPerDay = 24 * 60 * 60 * 1000;
-
-    return Math.round(miliSecondsLeft / miliSecondsPerDay);
-  }
-
-  getEndText(daysLeft: number): string | null {
-    if (daysLeft < 0) return null;
-    if (daysLeft === 0) return `Ends today`;
-    else if (daysLeft === 1) return `Ends in ${daysLeft} Day`;
-    else return `Ends in ${daysLeft} Days`;
-  }
-
-  formatDate(date: string | null): string {
-    if (!date) return '';
-
-    const parts = date.split('-');
-    const year = parts[0];
-    const month = parts[1];
-    const day = parts[2];
-
-    return `${day}.${month}.${year}`;
   }
 
   createSurveyFromRow(surveyRow: any, questions: Question[]): SurveyQuestionary {
     return {
       id: surveyRow.id,
       surveyName: surveyRow.survey_name,
-      surveyEndDate: this.formatDate(surveyRow.survey_end_date),
+      surveyEndDate: this.surveyDatesService.formatDate(surveyRow.survey_end_date),
       surveyCategory: surveyRow.survey_category,
       surveyDescription: surveyRow.survey_description || '',
       questions: questions,

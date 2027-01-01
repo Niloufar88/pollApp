@@ -1,1 +1,33 @@
-<p>display-all-surveys works!</p>
+<div class="main-container">
+  <div class="filter-container">
+    <div class="filter-btns">
+      <button class="active-survey" (click)="displayEndingSoonSurveys()">Active survey</button>
+      <button class="past-survey" (click)="displayPassedSurveys()">Past survey</button>
+    </div>
+
+    <div class="category-filter">
+      <div class="filter-wrapper">
+        <span class="surveyDisplayTitle category">Sort by categories</span>
+        <img src="svg/arrow_drop_down.svg" alt="" />
+      </div>
+    </div>
+  </div>
+
+  <div class="survey-container">
+    @for (survey of surveys(); track survey.id) {
+      <div class="survey-tag filter">
+        <span class="surveyCategory">{{ survey.survey_category }}</span>
+        <p class="surveyDisplayTitle">{{ survey.survey_name }}</p>
+        @if (active) {
+          <span class="status day">{{
+            surveyDatesService.getEndTextFor(survey.survey_end_date)
+          }}</span>
+        } @else if (passed) {
+          <span class="status day">{{
+            surveyDatesService.getPassedTextFor(survey.survey_end_date)
+          }}</span>
+        }
+      </div>
+    }
+  </div>
+</div>

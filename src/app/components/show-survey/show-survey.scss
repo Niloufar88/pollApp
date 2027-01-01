@@ -30,11 +30,9 @@
 .surveyDescriptionText {
   visibility: hidden;
   margin-bottom: 48px;
-}
-
-.surveyDescriptionText.visible {
-  visibility: visible;
-  margin-bottom: 48px;
+  &.visible {
+    visibility: visible;
+  }
 }
 
 .questions__container {

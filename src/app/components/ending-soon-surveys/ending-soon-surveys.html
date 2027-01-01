@@ -6,7 +6,9 @@
       <div class="survey-tag">
         <span class="surveyCategory">{{ survey.survey_category }}</span>
         <p class="surveyDisplayTitle">{{ survey.survey_name }}</p>
-        <span class="status day">{{ getEndTextFor(survey.survey_end_date) }}</span>
+        <span class="status day">{{
+          surveyDatesService.getEndTextFor(survey.survey_end_date)
+        }}</span>
       </div>
     }
   </div>

@@ -1,0 +1,44 @@
+@use '../../../pollApp_style/abstracts/index' as *;
+@use '../../../pollApp_style/base/index' as *;
+@use '../../../pollApp_style/components/index' as *;
+
+.main-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.filter-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.filter-btns {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 24px;
+}
+
+.survey-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+
+  //   min-height: 470px;
+}
+
+.surveyCategory {
+  color: $primary_btn_secondary_orange;
+}
+
+.surveyDisplayTitle {
+  color: $primary_text_color;
+}
+
+.surveyDisplayTitle.category {
+  font-size: 18px;
+  color: $primary_text_color;
+}

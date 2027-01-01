@@ -1,5 +1,6 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { Questionare } from '../../services/questionare';
+import { SurveyDates } from '../../services/survey-dates';
 
 @Component({
   imports: [],
@@ -9,6 +10,7 @@ import { Questionare } from '../../services/questionare';
 })
 export class EndingSoonSurveys implements OnInit {
   questionare = inject(Questionare);
+  surveyDatesService = inject(SurveyDates);
 
   surveys = signal<any[]>([]);
 
@@ -16,11 +18,6 @@ export class EndingSoonSurveys implements OnInit {
     const rows = await this.questionare.loadEndingSoonRows();
     if (rows) this.surveys.set(rows);
 
-    console.log(this.questionare.formatDate('2027-01-02'));
-  }
-
-  getEndTextFor(endDate: string): string | null {
-    const daysLeft = this.questionare.getDaysLeft(endDate);
-    return this.questionare.getEndText(daysLeft);
+    console.log(this.surveyDatesService.formatDate('2027-01-02'));
   }
 }

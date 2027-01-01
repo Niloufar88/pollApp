@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { EndingSoonSurveys } from '../ending-soon-surveys/ending-soon-surveys';
 import { DisplayAllSurveys } from '../display-all-surveys/display-all-surveys';
 import { Questionare } from '../../services/questionare';
+import { SurveyDates } from '../../services/survey-dates';
 
 @Component({
   imports: [EndingSoonSurveys, DisplayAllSurveys],
@@ -11,13 +12,9 @@ import { Questionare } from '../../services/questionare';
 })
 export class SurveysDashboard {
   questionare = inject(Questionare);
+  surveyDatesService = inject(SurveyDates);
 
   ngOnInit() {
     console.log(this.questionare.loadEndingSoonRows());
-    // console.log(this.questionare.getDaysLeft('2026-12-31'));
-    // console.log(this.questionare.getDaysLeft('2027-01-02'));
-    // console.log(this.questionare.getEndText(5));
-    // console.log(this.questionare.getEndText(0));
-    // console.log(this.questionare.getEndText(1));
   }
 }

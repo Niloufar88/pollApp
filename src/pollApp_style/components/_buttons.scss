@@ -103,3 +103,21 @@
   background-color: transparent;
   cursor: pointer;
 }
+
+.active-survey {
+  @include text($primary_purple, 16px, 400, 100%, 0, 'Nokora');
+  padding: 2px 10px;
+  border: none;
+  border-radius: 20px;
+  background-color: $primary_orange_V1;
+  cursor: pointer;
+}
+
+.past-survey {
+  @include text($primary_purple, 16px, 400, 100%, 0, 'Nokora');
+  padding: 2px 10px;
+  border: none;
+  border-radius: 20px;
+  background-color: $input-focus-bg-color;
+  cursor: pointer;
+}
