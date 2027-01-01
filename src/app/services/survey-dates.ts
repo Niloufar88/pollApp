@@ -20,6 +20,19 @@ export class SurveyDates {
     return year + '-' + month + '-' + day;
   }
 
+  getStatusText(endDate: string | null): string | null {
+    if (!endDate) return `No End Date.`;
+
+    if (this.isSurveyActive(endDate)) return this.getEndTextFor(endDate);
+    else return this.getPassedTextFor(endDate);
+  }
+
+  isSurveyActive(endDate: string | null): boolean {
+    if (!endDate) return true;
+
+    return endDate >= this.getToday();
+  }
+
   formatDate(date: string | null): string {
     if (!date) return '';
 

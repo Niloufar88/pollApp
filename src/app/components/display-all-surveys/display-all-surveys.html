@@ -6,8 +6,17 @@
     </div>
 
     <div class="category-filter">
-      <div class="filter-wrapper">
-        <span class="surveyDisplayTitle category">Sort by categories</span>
+      <div class="category-wrapper">
+        <ul class="surveyDisplayTitle category">
+          <span>Sort by categories</span>
+          <li><button>All Surveys</button></li>
+          <li><button>Team Activities</button></li>
+          <li><button>Health & Wellness</button></li>
+          <li><button>Gaming & Entertainment</button></li>
+          <li><button>Education & Learning</button></li>
+          <li><button>Lifestyle & Preferences</button></li>
+          <li><button>Technology & Innovation</button></li>
+        </ul>
         <img src="svg/arrow_drop_down.svg" alt="" />
       </div>
     </div>
@@ -18,15 +27,10 @@
       <div class="survey-tag filter">
         <span class="surveyCategory">{{ survey.survey_category }}</span>
         <p class="surveyDisplayTitle">{{ survey.survey_name }}</p>
-        @if (active) {
-          <span class="status day">{{
-            surveyDatesService.getEndTextFor(survey.survey_end_date)
-          }}</span>
-        } @else if (passed) {
-          <span class="status day">{{
-            surveyDatesService.getPassedTextFor(survey.survey_end_date)
-          }}</span>
-        }
+
+        <span class="status day">{{
+          surveyDatesService.getEndTextFor(survey.survey_end_date)
+        }}</span>
       </div>
     }
   </div>

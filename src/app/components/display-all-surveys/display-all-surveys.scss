@@ -41,4 +41,37 @@
 .surveyDisplayTitle.category {
   font-size: 18px;
   color: $primary_text_color;
+  list-style-type: none;
+
+  margin-bottom: 8px;
+
+  & li {
+    background-color: white;
+    color: $primary_purple;
+    border: none;
+    border-radius: 6px;
+    padding: 4px 8px;
+    display: block;
+    gap: 4px;
+    cursor: pointer;
+
+    & button {
+      background-color: transparent;
+      border: none;
+      color: $primary_purple;
+      cursor: pointer;
+    }
+  }
+}
+
+.category-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  overflow: hidden;
+
+  & img {
+    cursor: pointer;
+  }
 }

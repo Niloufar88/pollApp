@@ -213,4 +213,17 @@ export class Questionare {
     if (!questions) return null;
     return this.createSurveyFromRow(surveyRow, questions);
   }
+
+  async loadAllSurveyRows() {
+    const { data, error } = await this.supabaseService.supabase
+      .from('surveys')
+      .select('*')
+      .order('created_at', { ascending: false });
+
+    if (error) {
+      console.log('error on loading all surveys', error);
+      return null;
+    }
+    return data;
+  }
 }
